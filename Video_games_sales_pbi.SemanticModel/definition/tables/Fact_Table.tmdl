@@ -1,0 +1,188 @@
+table Fact_Table
+	lineageTag: 09dc6995-575f-42b3-a683-50e5e20d7f51
+
+	measure 'Total Sales' = SUM(Fact_Table[total_sales])
+		lineageTag: eb589ac0-ac19-49f5-8054-68c15d211405
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Titles' = DISTINCTCOUNTNOBLANK(Fact_Table[title])
+		formatString: 0
+		lineageTag: 2cec38ed-80e7-49b7-8df8-deb515531eb1
+
+	measure 'Total Records' = COUNTROWS(Fact_Table)
+		formatString: 0
+		lineageTag: b884f1a9-7aa5-46c0-a71e-8305c3d2f8b3
+
+	measure 'Avg Critic Score' = AVERAGE(Fact_Table[critic_score])
+		lineageTag: 0e7cf5be-db29-407e-b73d-e9e12552f4d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Sales per Record' = DIVIDE([Total Sales],[Total Records])
+		lineageTag: 400a8519-a953-4672-84ad-a018d4ee9007
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Sales per Title' = DIVIDE([Total Sales],[Total Titles])
+		lineageTag: 25e06e4f-06eb-442a-b668-3e56b11a73cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Publishers Sales Rank' =
+			
+			RANKX(
+			    ALL(Fact_Table[publisher]),Fact_Table[Total Sales],,DESC
+			)
+		formatString: 0
+		lineageTag: efc39a10-74bb-4677-b7e8-adbfab95aeb3
+
+	measure 'Console Sales Rank' =
+			
+			RANKX(
+			    ALL(Fact_Table[console]),Fact_Table[Total Sales],,DESC)
+		formatString: 0
+		lineageTag: 9c188aed-93b6-4240-9f55-56aaf0edbd4a
+
+	measure 'Genre Sales Rank' =
+			
+			RANKX(
+			    ALL(Fact_Table[genre]),Fact_Table[Total Sales],,DESC)
+		formatString: 0
+		lineageTag: 5679722b-0366-4712-bd1d-e3d5eb172fb5
+
+	measure 'Developer Sales Rank' =
+			
+			RANKX(
+			    ALL(Fact_Table[developer]),Fact_Table[Total Sales],,DESC)
+		formatString: 0
+		lineageTag: c6f9ebba-f52b-4c28-948e-06abc316e87f
+
+	measure 'Sales % of Total' =
+			
+			DIVIDE(
+			    [Total Sales],
+			    CALCULATE([Total Sales], ALL(Fact_Table))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 099cdf91-da39-426c-8ea3-3457fd7b7516
+
+	measure 'Title Sales Rank' =
+			
+			RANKX(
+			    ALL(Fact_Table[title]),Fact_Table[Total Sales],,DESC)
+		formatString: 0
+		lineageTag: bf394433-83ba-4498-ac0d-5fc7e2b1b7a3
+
+	measure 'Top Selling Title' =
+			
+			VAR TopGame =
+			    TOPN(
+			        1,
+			        ALLSELECTED(Fact_Table),
+			        Fact_Table[total_sales],
+			        DESC
+			    )
+			RETURN
+			    CONCATENATEX(TopGame, Fact_Table[title], ", ")
+		lineageTag: bf1c018a-d556-4e9d-ae25-f825f717b8e8
+
+	measure 'Top Selling Publisher' =
+			
+			VAR TopPub =
+			    TOPN(
+			        1,
+			        VALUES(Fact_Table[publisher]),
+			        [Total Sales],
+			        DESC
+			    )
+			RETURN
+			    CONCATENATEX(TopPub, Fact_Table[publisher], ", ")
+		lineageTag: 3470d58c-1752-461e-aafb-7d0db8333b20
+
+	column title
+		dataType: string
+		lineageTag: 53c903f7-4452-4eee-8b02-0e24633be4e1
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column console
+		dataType: string
+		lineageTag: 67a4f89b-c9f9-4f8f-a403-c82d8e19ac37
+		summarizeBy: distinctCount
+		sourceColumn: console
+
+		annotation SummarizationSetBy = User
+
+	column genre
+		dataType: string
+		lineageTag: 746f83b4-963d-471f-b32d-290927ce4eaf
+		summarizeBy: none
+		sourceColumn: genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher
+		dataType: string
+		lineageTag: 044fef71-76dc-477f-9f47-f58929d07de8
+		summarizeBy: none
+		sourceColumn: publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column developer
+		dataType: string
+		lineageTag: f2eafa59-41b5-49f8-83f3-1ce42fe3085a
+		summarizeBy: none
+		sourceColumn: developer
+
+		annotation SummarizationSetBy = Automatic
+
+	column critic_score
+		dataType: double
+		lineageTag: ccc6cd5b-da9d-4084-8b20-55d5d788ee34
+		summarizeBy: sum
+		sourceColumn: critic_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_sales
+		dataType: double
+		lineageTag: b59c7142-e264-4558-b50c-0cc9ef1644dd
+		summarizeBy: sum
+		sourceColumn: total_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 37509ae2-2a0a-4f75-8dc7-3ab26d12129b
+		summarizeBy: none
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Table = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\ramir\Downloads\Video_game_sales\Video_Games_Sales_Cleaned.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"title", type text}, {"console", type text}, {"genre", type text}, {"publisher", type text}, {"developer", type text}, {"critic_score", type number}, {"total_sales", type number}, {"release_year", Int64.Type}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"title", Text.Trim, type text}, {"console", Text.Trim, type text}, {"genre", Text.Trim, type text}, {"publisher", Text.Trim, type text}, {"developer", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

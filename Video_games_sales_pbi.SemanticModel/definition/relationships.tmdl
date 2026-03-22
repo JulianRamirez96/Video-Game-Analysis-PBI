@@ -1,0 +1,4 @@
+relationship 8cfa8db0-4b8c-2856-43c5-9790356a60d8
+	fromColumn: Fact_Table.release_year
+	toColumn: Year.release_year
+

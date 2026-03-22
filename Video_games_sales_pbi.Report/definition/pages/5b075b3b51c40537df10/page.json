@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5b075b3b51c40537df10",
+  "displayName": "Titles By Total Sales",
+  "displayOption": "FitToPage",
+  "height": 1720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "e7537229e56a8add381b",
+    "type": "Default",
+    "parameters": [],
+    "referenceScope": "CrossReport"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": 0.6
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "89D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

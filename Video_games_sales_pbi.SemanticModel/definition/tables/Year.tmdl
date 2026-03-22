@@ -1,0 +1,32 @@
+table Year
+	lineageTag: ad2c2ced-31b3-432f-8e48-4e1fcd274768
+
+	column release_year
+		formatString: 0
+		lineageTag: bdc1b0e3-2a03-46dc-99e9-82833108ad5f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Fact_Table[release_year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		lineageTag: 10dd6814-f7d6-4621-aac8-fd576455ca17
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+		sortByColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Year = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				     DISTINCT(Fact_Table[release_year]),
+				     "Year",Fact_Table[release_year])
+
+	annotation PBI_Id = 24422868b20a438c9043904d81cf8d55
+

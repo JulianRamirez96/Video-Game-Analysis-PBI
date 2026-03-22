@@ -1,0 +1,204 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "037d6701822ecb1830c6",
+  "position": {
+    "x": 35,
+    "y": 116.66666666666667,
+    "z": 1,
+    "height": 1558.3333333333335,
+    "width": 1208.3333333333335,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "Fact_Table.title",
+              "nativeQueryRef": "Title",
+              "displayName": "Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "console"
+                }
+              },
+              "queryRef": "Fact_Table.console",
+              "nativeQueryRef": "Console",
+              "displayName": "Console"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "genre"
+                }
+              },
+              "queryRef": "Fact_Table.genre",
+              "nativeQueryRef": "Genre",
+              "displayName": "Genre"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "publisher"
+                }
+              },
+              "queryRef": "Fact_Table.publisher",
+              "nativeQueryRef": "Publisher",
+              "displayName": "Publisher"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "Avg Critic Score"
+                }
+              },
+              "queryRef": "Fact_Table.Avg Critic Score",
+              "nativeQueryRef": "Avg Critic Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "Total Sales"
+                }
+              },
+              "queryRef": "Fact_Table.Total Sales",
+              "nativeQueryRef": "Total Sales"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Table"
+                    }
+                  },
+                  "Property": "release_year"
+                }
+              },
+              "queryRef": "Fact_Table.release_year",
+              "nativeQueryRef": "Release Year",
+              "displayName": "Release Year"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Table"
+                  }
+                },
+                "Property": "Total Sales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "387.3333227832251D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Table.title"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "122.9999800495779D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Table.console"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "176.66666666666669D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Table.genre"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "227.3333250804921D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Table.publisher"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
